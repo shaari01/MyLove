@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Love</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Love">
+<meta name="description" content="Write a name inside a heart, decorate it, and kiss it to save. © Shaari. All rights reserved.">
+<meta property="og:title" content="My Love">
+<meta property="og:description" content="Write a name inside a heart. Kiss it to save.">
+<meta property="og:image" content="img/logo-1024.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://inputtools.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; overscroll-behavior: none; }
+  body { position: fixed; inset: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #c { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; }
+  /* حقل خفي يفتح لوحة مفاتيح الجهاز بلغة المستخدم. */
+  #kb { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; caret-color: transparent; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<input id="kb" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-hidden="true">
+<script src="tuning.js"></script>
+<script src="fonts.js"></script>
+<script src="core.js"></script>
+<script src="scene.js"></script>
+<script src="gestures.js"></script>
+<script src="sound.js"></script>
+<script src="save.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
