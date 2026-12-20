@@ -12,7 +12,7 @@ const Recognizer = {
   async recognize(strokes, w, h) {
     const body = { options: "enable_pre_space", requests: [{ writing_guide: { writing_area_width: Math.round(w), writing_area_height: Math.round(h) },
       ink: strokes.filter(s => s.length).map(s => [s.map(p => Math.round(p[0])), s.map(p => Math.round(p[1])), s.map(p => Math.round(p[2]))]), language: "" }] };
-    // لغة الكتابة من لغات الجهاز والمتصفح بترتيبها؛ أول لغة تعطي اسمًا صالحًا تُقبل.
+    // الكتابة باليد بالعربية فقط حاليًا؛ بقية اللغات تُكتب بلوحة مفاتيح الجهاز.
     for (const lang of this.languages()) {
       body.requests[0].language = lang;
       const n = await this.ask(body);
@@ -20,7 +20,8 @@ const Recognizer = {
     }
     return null;
   },
-  languages() {
+  languages() { return ["ar"]; },
+  deviceLanguages() {
     const out = [];
     for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])) {
       let c = String(l).toLowerCase();
@@ -179,7 +180,8 @@ class Controller {
         break;
       }
       case "PANEL_MOTION":
-        if (s.onHeart(x, y)) { this.pendingTap = -1; this.back(); return; }
+        // في صفحة النبض: النقر على القلب ينبضه، والنقر خارجه يعيد للصفحة السابقة.
+        if (!s.onHeart(x, y)) { this.pendingTap = -1; this.back(); return; }
         if (this.pendingTap > 0 && t - this.pendingTap <= T.DOUBLE_TAP_MS / 1000) { this.pendingTap = -1; this.commit(copy(st, { pulseLevel: Pulse.down(st.pulseLevel) })); }
         else this.pendingTap = t;
         break;
@@ -237,7 +239,7 @@ class Controller {
     s.pressedKey = null;
     if (this.dead()) return;
     const t = now(), st = this.state;
-    if (st.screen === "PANEL_MOTION") { if (!s.onHeart(x, y)) { this.pendingTap = -1; this.commit(copy(st, { pulseLevel: Pulse.calm(st.pulseLevel) })); } }
+    if (st.screen === "PANEL_MOTION") { if (s.onHeart(x, y)) { this.pendingTap = -1; this.commit(copy(st, { pulseLevel: Pulse.calm(st.pulseLevel) })); } }
     else if (st.screen === "PANEL_BACKGROUND") {
       const slot = s.iconAt(x, y, ["WIND", "RAIN"]);
       if (slot === "WIND") { for (const g of s.gusts) { const u = t - g.start; if (u < g.duration + g.release) { g.duration = Math.max(0, u); g.release = 0.5; } } }

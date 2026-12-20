@@ -1,6 +1,6 @@
 "use strict";
 // يحفظ ملفات التطبيق على الجهاز فيفتح دون إنترنت. التعرف على الكتابة وخطوط اللغات الأخرى تحتاج الإنترنت.
-const CACHE = "mylove-v2";
+const CACHE = "mylove-v3";
 const FILES = [
     "./",
     "core.js",

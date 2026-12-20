@@ -15,17 +15,17 @@
 
 | | |
 |---|---|
-| ✍️ | Write a name with your finger, in any language — or tap ⌨️ to type it |
+| ✍️ | Write an Arabic name with your finger — or tap ⌨️ to type a name in any language |
 | 👉 swipe right | ☀️ glow · 🎁 3D · ❤️ heart colour · 💘 raised name |
 | 👈 swipe left | 🌈 name colour |
-| 👇 swipe down | 💓 heartbeat: tap = faster, hold = calm |
+| 👇 swipe down | 💓 tap the heart = faster · double-tap = slower · hold = calm · tap outside = back |
 | 👆 swipe up | 🦋 butterflies · 🌹 roses · 🌬️ wind · 🌧️ rain & thunder |
 | 📳 shake | a new font |
 | ✌️ two-finger tap | undo · three fingers = redo |
 | 💋 kiss the heart | photo · two kisses = animated GIF · a long kiss = video with sound |
 
 Works best on a phone. Add it to your home screen to use it like an app.
-Handwriting is read by Google's handwriting service, so writing needs the internet.
+Handwriting (Arabic for now) is read by Google's handwriting service, so writing needs the internet.
 
 ---
 
